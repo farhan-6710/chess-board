@@ -54,5 +54,5 @@ Known limits:
 - [x] Neon project `chess-board` (Singapore) created and `001_rooms.sql` applied by the coordinator at the owner's request; `server/.env.local` set up
 - [x] Online game tested against Neon: created, joined, refreshed and played to checkmate, one player in Chrome and one in the built-in browser
 - [x] GitHub repository: `chess-board`, public (owner's choice)
-- [ ] Check for secrets, push to `main`, confirm the remote commit
-- [ ] Final report
+- [x] Checked for secrets, pushed to `main`; a fresh clone installs, lints, tests (shared, client) and builds
+- [x] Final report

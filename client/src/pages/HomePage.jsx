@@ -1,15 +1,16 @@
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 import BoardArtwork from "@/components/home/BoardArtwork";
 import ModeCard from "@/components/home/ModeCard";
 import MultiplayerDialog from "@/components/home/MultiplayerDialog";
 import AppHeader from "@/components/layout/AppHeader";
 import { ROUTES } from "@/constants/routes";
+import { useToast } from "@/hooks/useToast";
 import { COLORS, PIECE_TYPES } from "@shared/chess/constants";
 import { BRAND } from "../../brand_manifest";
 
 export default function HomePage() {
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
   return (
     <div className="flex min-h-dvh flex-col overflow-hidden">
@@ -40,7 +41,7 @@ export default function HomePage() {
               description="Play on your own. Coming soon."
               piece={{ type: PIECE_TYPES.PAWN, color: COLORS.WHITE }}
               isOnDarkSquare
-              onClick={() => toast("Practice is coming soon")}
+              onClick={() => showToast({ title: "Practice is coming soon", description: "Try Local multiplayer for now" })}
             />
           </div>
         </div>

@@ -33,7 +33,7 @@ Owns `server/src/index.js`, `server/src/game/`, `client/src/components/room/`, `
 
 ## 5. Integration, documentation and QA (one session, which also does section 6)
 - [x] Integration: one copy of the room limits and of "the other colour" in `shared/`, game pages loaded when opened, draw-declined notice, page for a failed download
-- [x] QA: docs compared with code, EDGE_CASES.md updated; 77 shared, 15 client and 69 server tests pass
+- [x] QA: docs compared with code, EDGE_CASES.md updated; 81 shared, 18 client and 69 server tests pass
 
 ## 6. Browser testing
 Against a local Postgres, not Neon. Details at the end of EDGE_CASES.md.
@@ -42,6 +42,7 @@ Against a local Postgres, not Neon. Details at the end of EDGE_CASES.md.
 - [x] Reconnecting, wrong password, full room
 - [x] Phone, tablet, desktop; themes; reduced motion; console and network clean
 - [x] Problems found: draw banner too wide at 320px, notices over the board, home cards tight at 320px. Fixed and tested again
+- [x] Owner's feedback (29 December 2026): taken pieces beside each player, black pieces with the same outline and size as white ones, `useToast` and a toast for every move, menu in the header, "Black's turn", pointer cursor on buttons
 - [ ] Native share sheet on a phone
 - [ ] A real phone
 

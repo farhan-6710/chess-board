@@ -1,4 +1,4 @@
-import { EllipsisIcon } from "lucide-react";
+import { MenuIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,8 +12,9 @@ export default function GameMenu({ actions }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Game menu">
-          <EllipsisIcon className="size-5" />
+        <Button variant="ghost" aria-label="Game menu" className="max-lg:px-0!">
+          <MenuIcon className="size-5" />
+          <span className="hidden panel:inline">Menu</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">

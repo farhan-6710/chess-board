@@ -13,9 +13,9 @@ export default function RoomSkeleton() {
   return (
     <Phantom>
       <GameLayout
-        opponentBar={<PlayerBar name="Opponent" color={COLORS.BLACK} />}
+        opponentBar={<PlayerBar game={GAME} name="Opponent" color={COLORS.BLACK} />}
         board={<Chessboard game={GAME} />}
-        playerBar={<PlayerBar name="You" color={COLORS.WHITE} />}
+        playerBar={<PlayerBar game={GAME} name="You" color={COLORS.WHITE} />}
         controls={<GameStatus game={GAME} />}
       />
     </Phantom>

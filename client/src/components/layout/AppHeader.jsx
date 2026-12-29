@@ -5,7 +5,8 @@ import { BRAND } from "../../../brand_manifest";
 import Logo from "./Logo";
 import SettingsSheet from "./SettingsSheet";
 
-export default function AppHeader({ className }) {
+// `children` are extra buttons, beside Settings
+export default function AppHeader({ className, children }) {
   return (
     <header className={cn("flex h-(--header-height) items-center justify-between px-3 sm:px-6", className)}>
       <Link
@@ -15,7 +16,10 @@ export default function AppHeader({ className }) {
       >
         <Logo />
       </Link>
-      <SettingsSheet />
+      <div className="flex items-center">
+        {children}
+        <SettingsSheet />
+      </div>
     </header>
   );
 }

@@ -5,8 +5,11 @@
 @import "@fontsource-variable/figtree";
 @import "./boardThemes.css";
 @import "./gameLayout.css";
+@import "./toasts.css";
 
 @custom-variant dark (&:is(.dark *));
+/* The game screen with a roomy panel beside the board: the same condition as in gameLayout.css */
+@custom-variant panel (@media (min-width: 64rem) and (min-height: 34.01rem) and (orientation: landscape));
 
 /* Brand values repeat brand_manifest.js: change both together */
 :root {
@@ -78,10 +81,6 @@
   --color-board-dot: var(--board-dot);
   --color-board-selected: var(--board-selected);
   --color-board-last-move: var(--board-last-move);
-  --color-piece-white-fill: var(--piece-white-fill);
-  --color-piece-white-outline: var(--piece-white-outline);
-  --color-piece-black-fill: var(--piece-black-fill);
-  --color-piece-black-outline: var(--piece-black-outline);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -123,6 +122,13 @@
   padding-inline: 0.75rem;
   gap: 0.625rem;
   font-size: 1rem;
+}
+
+/* Button has this itself. These are buttons to the player too */
+[data-slot="dropdown-menu-item"],
+[data-slot="tabs-trigger"],
+[data-slot="switch"] {
+  cursor: pointer;
 }
 
 /* A dialog taller than a phone on its side scrolls inside itself */

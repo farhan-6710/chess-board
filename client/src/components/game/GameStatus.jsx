@@ -3,8 +3,8 @@ import { COLOR_NAMES, getResultReason, getResultTitle } from "@/lib/gameText";
 import { isInCheck } from "@shared/chess/rules";
 
 function getTurnText(turn, viewerColor) {
-  if (!viewerColor) return `${COLOR_NAMES[turn]} to move`;
-  return turn === viewerColor ? "Your move" : "Opponent's move";
+  if (!viewerColor) return `${COLOR_NAMES[turn]}'s turn`;
+  return turn === viewerColor ? "Your turn" : "Opponent's turn";
 }
 
 // `viewerColor` is your colour online, or null when both players share the screen.

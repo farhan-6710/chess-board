@@ -1,16 +1,16 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
-import { toast } from "sonner";
 import { API_BASE_URL } from "@/constants/API";
 import { QUERY_KEYS } from "@/constants/queryKeys";
+import { useToast } from "@/hooks/useToast";
 import { isDrawDeclined, mergeSocketRoom, undoMove } from "@/lib/roomUpdates";
 import { applyMove } from "@shared/chess/rules";
 import { SOCKET_EVENTS } from "@shared/socketEvents";
 
 const ACK_TIMEOUT_MS = 5000;
-const NOT_CONNECTED_MESSAGE = "You're not connected. Try again in a moment.";
-const NO_ANSWER_MESSAGE = "The server didn't answer. Check the board before you try again.";
+const NOT_CONNECTED_TOAST = { title: "You're not connected", description: "Try again in a moment", tone: "error" };
+const NO_ANSWER_MESSAGE = "The server didn't answer";
 
 // "refused" means that the server answered no. `refusedStatus` says why, as in the HTTP API
 const CONNECTING = { state: "connecting", refusedStatus: null };
@@ -20,6 +20,7 @@ const RECONNECTING = { state: "reconnecting", refusedStatus: null };
 // Keeps the cached room up to date and sends this player's actions
 export function useRoomSocket({ roomId, playerToken }) {
   const queryClient = useQueryClient();
+  const { showToast } = useToast();
   const socketRef = useRef(null);
   const [connection, setConnection] = useState(CONNECTING);
   const queryKey = QUERY_KEYS.ROOM(roomId);
@@ -30,7 +31,9 @@ export function useRoomSocket({ roomId, playerToken }) {
 
     socket.on(SOCKET_EVENTS.ROOM_UPDATED, (update) => {
       const queryKey = QUERY_KEYS.ROOM(roomId);
-      if (isDrawDeclined(queryClient.getQueryData(queryKey), update)) toast("Your opponent declined the draw");
+      if (isDrawDeclined(queryClient.getQueryData(queryKey), update)) {
+        showToast({ title: "Draw declined", description: "Your opponent wants to play on" });
+      }
       queryClient.setQueryData(queryKey, (room) => mergeSocketRoom(room, update));
       // Not on "connect": only now is it known who else is here
       setConnection(CONNECTED);
@@ -47,7 +50,7 @@ export function useRoomSocket({ roomId, playerToken }) {
       socket.off();
       socket.disconnect();
     };
-  }, [roomId, playerToken, queryClient]);
+  }, [roomId, playerToken, queryClient, showToast]);
 
   // Sends an action. Returns whether the server accepted it. When it didn't, shows why and
   // reads the room again
@@ -55,7 +58,7 @@ export function useRoomSocket({ roomId, playerToken }) {
     const socket = socketRef.current;
     // Socket.IO would keep the action and send it after reconnecting, when it may be wrong
     if (!socket?.connected) {
-      toast.error(NOT_CONNECTED_MESSAGE);
+      showToast(NOT_CONNECTED_TOAST);
       return false;
     }
 
@@ -67,7 +70,7 @@ export function useRoomSocket({ roomId, playerToken }) {
     if (socketRef.current !== socket) return ack.ok;
 
     if (!ack.ok) {
-      toast.error(ack.error);
+      showToast({ title: ack.error, description: "You now see the latest position", tone: "error" });
       queryClient.invalidateQueries({ queryKey });
     }
     return ack.ok;

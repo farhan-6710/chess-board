@@ -11,7 +11,7 @@ const queryClient = new QueryClient({
 // an error about it, unless the script is marked as data
 const THEME_SCRIPT_PROPS = { type: "application/json" };
 
-// Keeps a notice inside the header, so it never covers a square of the board
+// Close to the top edge: toasts.css does the rest
 const TOAST_OFFSET = "0.25rem";
 
 export default function Providers({ children }) {
@@ -25,7 +25,7 @@ export default function Providers({ children }) {
     >
       <QueryClientProvider client={queryClient}>
         {children}
-        <Toaster position="top-center" offset={TOAST_OFFSET} mobileOffset={TOAST_OFFSET} />
+        <Toaster position="top-center" visibleToasts={1} offset={TOAST_OFFSET} mobileOffset={TOAST_OFFSET} />
       </QueryClientProvider>
     </ThemeProvider>
   );

@@ -2,19 +2,22 @@ import { useState } from "react";
 import { useBlocker, useNavigate } from "react-router";
 import Chessboard from "@/components/board/Chessboard";
 import ConfirmDialog from "@/components/game/ConfirmDialog";
+import GameControls from "@/components/game/GameControls";
 import GameLayout from "@/components/game/GameLayout";
 import GameOverDialog from "@/components/game/GameOverDialog";
-import LocalGameControls from "@/components/game/LocalGameControls";
+import LocalGameMenu from "@/components/game/LocalGameMenu";
 import PlayerBar from "@/components/game/PlayerBar";
 import { ROUTES } from "@/constants/routes";
 import { useLocalGame } from "@/hooks/useLocalGame";
+import { useMoveToast } from "@/hooks/useMoveToast";
 import { COLOR_NAMES } from "@/lib/gameText";
 import { COLORS } from "@shared/chess/constants";
-import { getOppositeColor } from "@shared/chess/rules";
+import { getClaimableDraw, getOppositeColor } from "@shared/chess/rules";
 
 export default function LocalGamePage() {
   const navigate = useNavigate();
   const { game, canAgreeDraw, makeMove, claimDraw, agreeDraw, restart, forgetGame } = useLocalGame();
+  useMoveToast(game);
   const [orientation, setOrientation] = useState(COLORS.WHITE);
   const [isRestartOpen, setIsRestartOpen] = useState(false);
   const [isDrawOpen, setIsDrawOpen] = useState(false);
@@ -25,7 +28,6 @@ export default function LocalGamePage() {
   const blocker = useBlocker(isInProgress);
 
   const opponent = getOppositeColor(orientation);
-  const activeColor = game.result ? null : game.turn;
 
   function startNewGame() {
     setIsResultClosed(false);
@@ -40,19 +42,25 @@ export default function LocalGamePage() {
   return (
     <>
       <GameLayout
-        opponentBar={<PlayerBar name={COLOR_NAMES[opponent]} color={opponent} isTurn={activeColor === opponent} />}
-        board={<Chessboard game={game} orientation={orientation} playableColor="both" onMove={makeMove} />}
-        playerBar={<PlayerBar name={COLOR_NAMES[orientation]} color={orientation} isTurn={activeColor === orientation} />}
-        controls={
-          <LocalGameControls
-            game={game}
+        menu={
+          <LocalGameMenu
             canAgreeDraw={canAgreeDraw}
-            onFlip={() => setOrientation(opponent)}
-            onClaimDraw={claimDraw}
+            canRestart={game.moveCount > 0}
             onAgreeDraw={() => setIsDrawOpen(true)}
             onRestart={() => (game.result ? startNewGame() : setIsRestartOpen(true))}
-            onPlayAgain={startNewGame}
             onLeave={() => (game.result ? leaveFinishedGame() : navigate(ROUTES.HOME))}
+          />
+        }
+        opponentBar={<PlayerBar game={game} name={COLOR_NAMES[opponent]} color={opponent} />}
+        board={<Chessboard game={game} orientation={orientation} playableColor="both" onMove={makeMove} />}
+        playerBar={<PlayerBar game={game} name={COLOR_NAMES[orientation]} color={orientation} />}
+        controls={
+          <GameControls
+            game={game}
+            canClaimDraw={getClaimableDraw(game) !== null}
+            onClaimDraw={claimDraw}
+            onFlip={() => setOrientation(opponent)}
+            onPlayAgain={startNewGame}
           />
         }
       />

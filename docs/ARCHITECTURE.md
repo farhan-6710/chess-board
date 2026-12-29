@@ -23,6 +23,7 @@ chess-board/
 │   │   ├── attacks.js          Is this square attacked? Is this king in check?
 │   │   ├── pieceMoves.js       How each piece moves, before king safety
 │   │   ├── specialMoves.js     Castling and en passant
+│   │   ├── captures.js         Which pieces a colour has lost
 │   │   ├── draws.js            Repetition, move counters, dead positions
 │   │   └── *.test.js           fen.js is a helper used only by tests
 │   ├── roomLimits.js           Room ID length, password lengths, wait before "Claim win"
@@ -42,7 +43,8 @@ chess-board/
 │       ├── main.jsx, router.jsx, Providers.jsx, index.css
 │       ├── boardThemes.css     Board and piece theme tokens
 │       ├── gameLayout.css      Where the board, players and actions sit at each screen size
-│       ├── lib/                Plain functions: boardSquares, focusBoard, gameText, getErrorMessage, roomForm,
+│       ├── toasts.css          Where toasts sit, so they never cover the board or a button
+│       ├── lib/                Plain functions: boardSquares, focusBoard, gameText, getErrorMessage, moveText, roomForm,
 │       │                       roomUpdates, savedGame, storage, and utils (shadcn's `cn`)
 │       ├── pages/              HomePage, LocalGamePage, OnlineGamePage, NotFoundPage, ErrorPage
 │       ├── components/
@@ -50,16 +52,16 @@ chess-board/
 │       │   │                   SubmitButton
 │       │   ├── board/          Chessboard, BoardSquare, BoardPiece, PromotionDialog
 │       │   ├── pieces/         King, Queen, Rook, Bishop, Knight, Pawn, PieceFoot, PieceIcon
-│       │   ├── game/           GameLayout, PlayerBar, GameStatus, GameMenu, LocalGameControls, GameOverDialog,
-│       │   │                   ConfirmDialog
-│       │   ├── room/           OnlineRoom, OnlineGame, OnlineGameControls, OnlineGameOver, WaitingRoom,
+│       │   ├── game/           GameLayout, PlayerBar, LostPieces, GameStatus, GameControls, GameMenu,
+│       │   │                   LocalGameMenu, GameOverDialog, ConfirmDialog
+│       │   ├── room/           OnlineRoom, OnlineGame, OnlineGameMenu, OnlineGameOver, WaitingRoom,
 │       │   │                   JoinRoomScreen, RoomSkeleton, RoomError, Banner, ConnectionBanner,
 │       │   │                   DrawOfferBanner, OpponentAwayBanner, getRoomBanner, getRematchState
 │       │   ├── layout/         AppHeader, Logo, SettingsSheet, ThemePicker, ThemePreview
-│       │   ├── shared/         Phantom, ErrorMessage
-│       │   └── ui/             Generated shadcn/ui (not hand-edited)
+│       │   ├── shared/         Phantom, ErrorMessage, Toast
+│       │   └── ui/             Generated shadcn/ui (not hand-edited, except the pointer cursor in button.jsx)
 │       ├── hooks/              useRoom, useRoomSocket, useCreateRoom, useJoinRoom, useLocalGame, useBoardSelection,
-│       │                       useBoardThemes
+│       │                       useBoardThemes, useToast, useMoveToast
 │       ├── services/           rooms.js
 │       └── constants/          API.js, queryKeys.js, routes.js, storageKeys.js
 ├── migrations/001_rooms.sql
@@ -113,6 +115,7 @@ Plain JavaScript objects. Everything can be saved as JSON.
 |---|---|
 | `createGame()` | A new `GameState` |
 | `getOppositeColor(color)` | The other colour |
+| `getLostPieces(game, color)` | The pieces that colour has lost: `[{ type, count }]`, strongest first. Worked out from piece ids, so nothing extra is saved. A captured promoted piece counts as a pawn |
 | `getLegalMoves(game, from)` | Array of moves. A promotion appears as four moves |
 | `applyMove(game, move)` | A new `GameState`, or `null` when illegal. Never changes `game`. Any input is safe, because the server passes it unchecked moves |
 | `isInCheck(game, color)` | `true` or `false` |

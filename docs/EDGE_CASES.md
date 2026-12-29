@@ -19,6 +19,7 @@ Tick a case only when it has been tested. **T** means an automated test, **B** m
 - [x] T: positions with different castling or real en passant rights aren't repetitions
 - [x] T: two knights against a king isn't a dead position
 - [x] T: no move is accepted after the game ends
+- [x] T: lost pieces are right after en passant, and a promoted pawn isn't lost until it is captured
 - [x] T: `applyMove` never changes the state it was given
 
 ## Rooms
@@ -58,6 +59,9 @@ Tick a case only when it has been tested. **T** means an automated test, **B** m
 - [x] B: leaving asks first during a game, but not after it ends
 - [x] B: the browser Back button during an online game doesn't resign; the seat can be reopened
 - [x] B: 320px phone, phone on its side, tablet, desktop: the whole board is visible
+- [x] B: black and white pieces have the same size and shape, and look the same on light and dark squares, in every theme
+- [x] B: all five types of taken pieces fit at 320px, on a phone on its side, on a tablet and on a desktop
+- [x] B: a toast for every move, but not after a refresh, a new game or the last move
 - [x] B: banners with buttons fit on a 320px phone and on a phone on its side
 - [x] B: a game page that fails to download shows "This page didn't load", and reloading recovers
 - [x] B: reduced motion, keyboard-only play, light and dark, every board and piece theme

@@ -1,0 +1,34 @@
+/* Where toasts sit (hooks/useToast.jsx): never over a square of the board or a button */
+[data-sonner-toast] {
+  width: 100%;
+  /* The row is wider than the card. Only the card takes clicks */
+  pointer-events: none;
+}
+.toast-card {
+  margin-inline: auto;
+}
+
+/* Phones: on the left, beside the menu and settings buttons */
+@media (max-width: 40rem) {
+  .toast-card {
+    margin-inline: 0;
+    max-width: calc(100vw - 7.5rem);
+  }
+}
+
+/* A phone on its side: over the opponent's bar in the panel, which has no buttons. `left` is where
+   gameLayout.css puts the panel */
+@media (orientation: landscape) and (max-height: 34rem) {
+  [data-sonner-toaster][data-x-position="center"] {
+    --panel-width: clamp(14rem, 34vw, 18rem);
+    top: 3.25rem;
+    left: calc((100vw + 100dvh - 0.25rem - var(--panel-width)) / 2);
+    right: auto;
+    width: var(--panel-width);
+    transform: none;
+  }
+  .toast-card {
+    margin-inline: 0;
+    max-width: 100%;
+  }
+}

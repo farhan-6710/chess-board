@@ -1,4 +1,5 @@
-import { COLORS, GAME_END_REASON, PIECE_TYPES } from "@shared/chess/constants";
+import { isCastling } from "@/lib/moveText";
+import { COLORS, GAME_END_REASON } from "@shared/chess/constants";
 import { getOppositeColor, isInCheck } from "@shared/chess/rules";
 
 export const COLOR_NAMES = {
@@ -48,9 +49,7 @@ function describeLastMove({ board, lastMove }) {
   const piece = board[to];
   const colorName = COLOR_NAMES[piece.color];
 
-  // Only castling moves a king two files
-  const isCastling = piece.type === PIECE_TYPES.KING && Math.abs(from.charCodeAt(0) - to.charCodeAt(0)) === 2;
-  if (isCastling) return `${colorName} castles, king to ${to}.`;
+  if (isCastling(piece, lastMove)) return `${colorName} castles, king to ${to}.`;
   if (promotion) return `${colorName} pawn ${from} to ${to}, becomes a ${promotion}.`;
   return `${colorName} ${piece.type} ${from} to ${to}.`;
 }
@@ -60,5 +59,5 @@ export function getAnnouncement(game) {
   const move = game.lastMove ? describeLastMove(game) : "";
   if (game.result) return `${move} ${getResultTitle(game.result)}. ${getResultReason(game.result)}`;
   const check = isInCheck(game, game.turn) ? "Check." : "";
-  return `${move} ${check} ${COLOR_NAMES[game.turn]} to move.`;
+  return `${move} ${check} ${COLOR_NAMES[game.turn]}'s turn.`;
 }

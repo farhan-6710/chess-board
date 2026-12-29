@@ -2,14 +2,16 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import Chessboard from "@/components/board/Chessboard";
 import ConfirmDialog from "@/components/game/ConfirmDialog";
+import GameControls from "@/components/game/GameControls";
 import GameLayout from "@/components/game/GameLayout";
 import PlayerBar from "@/components/game/PlayerBar";
 import { ROUTES } from "@/constants/routes";
+import { useMoveToast } from "@/hooks/useMoveToast";
 import { COLOR_NAMES } from "@/lib/gameText";
-import { getOppositeColor } from "@shared/chess/rules";
+import { getClaimableDraw, getOppositeColor } from "@shared/chess/rules";
 import { getRematchState } from "./getRematchState";
 import { getRoomBanner } from "./getRoomBanner";
-import OnlineGameControls from "./OnlineGameControls";
+import OnlineGameMenu from "./OnlineGameMenu";
 import OnlineGameOver from "./OnlineGameOver";
 
 // `room` is the RoomState, `socket` what useRoomSocket returns
@@ -20,8 +22,10 @@ export default function OnlineGame({ room, socket }) {
   const [isLeaveOpen, setIsLeaveOpen] = useState(false);
 
   const { game, yourColor } = room;
+  useMoveToast(game, yourColor);
   const opponent = getOppositeColor(yourColor);
   const isConnected = socket.connection.state === "connected";
+  const canPlay = isConnected && !game.result;
   const isOpponentAway = isConnected && !room.connected[opponent];
   const rematch = getRematchState(room, isConnected);
 
@@ -34,10 +38,10 @@ export default function OnlineGame({ room, socket }) {
   function getPlayerBar(color) {
     return (
       <PlayerBar
+        game={game}
         name={color === yourColor ? "You" : "Opponent"}
         detail={getDetail(color)}
         color={color}
-        isTurn={!game.result && game.turn === color}
       />
     );
   }
@@ -54,6 +58,15 @@ export default function OnlineGame({ room, socket }) {
   return (
     <>
       <GameLayout
+        menu={
+          <OnlineGameMenu
+            room={room}
+            canPlay={canPlay}
+            onOfferDraw={socket.offerDraw}
+            onResign={() => setIsResignOpen(true)}
+            onLeave={() => (game.result ? goHome() : setIsLeaveOpen(true))}
+          />
+        }
         banner={getRoomBanner(room, socket)}
         opponentBar={getPlayerBar(getOppositeColor(bottomColor))}
         board={
@@ -66,16 +79,15 @@ export default function OnlineGame({ room, socket }) {
         }
         playerBar={getPlayerBar(bottomColor)}
         controls={
-          <OnlineGameControls
-            room={room}
-            isConnected={isConnected}
-            rematch={rematch}
-            onFlip={() => setIsFlipped(!isFlipped)}
-            onOfferDraw={socket.offerDraw}
+          <GameControls
+            game={game}
+            viewerColor={yourColor}
+            canClaimDraw={canPlay && game.turn === yourColor && getClaimableDraw(game) !== null}
             onClaimDraw={socket.claimDraw}
-            onResign={() => setIsResignOpen(true)}
-            onRematch={socket.requestRematch}
-            onLeave={() => (game.result ? goHome() : setIsLeaveOpen(true))}
+            onFlip={() => setIsFlipped(!isFlipped)}
+            playAgainLabel={rematch.label}
+            isPlayAgainDisabled={rematch.isDisabled}
+            onPlayAgain={socket.requestRematch}
           />
         }
       />

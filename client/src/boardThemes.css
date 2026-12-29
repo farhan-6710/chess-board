@@ -21,19 +21,19 @@
   --piece-white-fill: #fbf3dd;
   --piece-white-outline: #3a2c1c;
   --piece-black-fill: #33261d;
-  --piece-black-outline: #f0e2c4;
+  --piece-black-inline: #f0e2c4;
 }
 [data-pieces="club"] {
   --piece-white-fill: #ffffff;
   --piece-white-outline: #1c1c1c;
   --piece-black-fill: #1c1c1c;
-  --piece-black-outline: #f2f2f2;
+  --piece-black-inline: #f2f2f2;
 }
 [data-pieces="porcelain"] {
   --piece-white-fill: #ffffff;
   --piece-white-outline: #1f3a6b;
   --piece-black-fill: #1f3a6b;
-  --piece-black-outline: #eaf0fb;
+  --piece-black-inline: #eaf0fb;
 }
 
 /* Light falls on every piece from the left, so the right side is shaded */
@@ -79,7 +79,7 @@
 }
 .piece[data-color="black"] {
   --piece-fill: var(--piece-black-fill);
-  --piece-outline: var(--piece-black-outline);
+  --piece-outline: var(--piece-black-fill);
   --piece-shade: rgb(0 0 0 / 0.35);
 }
 .piece-shade {
@@ -94,4 +94,13 @@
 .piece-dot {
   fill: var(--piece-outline);
   stroke: none;
+}
+/* The light line inside a black piece. Half of its width is cut off at the edge of the shape */
+.piece-inline {
+  --piece-outline: var(--piece-black-inline);
+  stroke: var(--piece-outline);
+  stroke-width: 1.5;
+}
+.piece-inline .piece-line {
+  stroke-width: 1.2;
 }

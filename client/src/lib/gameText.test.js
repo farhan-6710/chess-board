@@ -24,5 +24,5 @@ test("moves and check are announced", () => {
     { from: "d1", to: "h5" },
   ];
   const game = moves.reduce(applyMove, createGame());
-  expect(getAnnouncement(game)).toBe("White queen d1 to h5. Check. Black to move.");
+  expect(getAnnouncement(game)).toBe("White queen d1 to h5. Check. Black's turn.");
 });

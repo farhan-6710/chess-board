@@ -1,37 +1,43 @@
 import { CopyIcon, Share2Icon } from "lucide-react";
-import { toast } from "sonner";
 import AppHeader from "@/components/layout/AppHeader";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
+import { useToast } from "@/hooks/useToast";
 import ConnectionBanner from "./ConnectionBanner";
 
-async function copyText(text, successMessage) {
+// Returns the toast that says how it went
+async function copyText(text, title) {
   try {
     await navigator.clipboard.writeText(text);
-    toast.success(successMessage);
+    return { title, description: "Send it to your opponent", tone: "success" };
   } catch {
     // Blocked by the browser, or the page isn't on https
-    toast.error("Copying didn't work. Select the room ID and copy it yourself.");
+    return { title: "Copying didn't work", description: "Select the room ID and copy it yourself", tone: "error" };
   }
 }
 
-// Phones have a share menu. Elsewhere the link is copied
+// Phones have a share menu. Elsewhere the link is copied, which returns a toast
 async function shareRoom(roomId) {
   const url = window.location.origin + ROUTES.ONLINE_GAME(roomId);
-  if (!navigator.share) {
-    await copyText(url, "Link copied");
-    return;
-  }
+  if (!navigator.share) return copyText(url, "Link copied");
   try {
     await navigator.share({ title: `Chess room ${roomId}`, url });
   } catch (error) {
     // Closing the share menu is not a failure
-    if (error.name !== "AbortError") await copyText(url, "Link copied");
+    if (error.name !== "AbortError") return copyText(url, "Link copied");
   }
+  return null;
 }
 
 // Until the second player joins
 export default function WaitingRoom({ roomId, socket }) {
+  const { showToast } = useToast();
+
+  async function shareLink() {
+    const toast = await shareRoom(roomId);
+    if (toast) showToast(toast);
+  }
+
   return (
     <>
       <AppHeader />
@@ -50,11 +56,11 @@ export default function WaitingRoom({ roomId, socket }) {
             </p>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3">
-            <Button variant="outline" onClick={() => copyText(roomId, "Room ID copied")}>
+            <Button variant="outline" onClick={async () => showToast(await copyText(roomId, "Room ID copied"))}>
               <CopyIcon className="size-5" />
               Copy ID
             </Button>
-            <Button onClick={() => shareRoom(roomId)}>
+            <Button onClick={shareLink}>
               <Share2Icon className="size-5" />
               Share link
             </Button>

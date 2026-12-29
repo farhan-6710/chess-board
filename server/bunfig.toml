@@ -1,0 +1,3 @@
+[test]
+# Runs once before all tests: checks the database address and creates the tables
+preload = ["./test/setup.js"]

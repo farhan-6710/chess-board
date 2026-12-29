@@ -5,9 +5,10 @@ import { createStartingBoard, getOppositeColor, isSquare } from "./board.js";
 import { isKingInCheck } from "./attacks.js";
 import { getPieceTargets, getSkippedSquare, isPromotion } from "./pieceMoves.js";
 import { getBoardAfter, getCastlingRightsAfter, getSpecialTargets } from "./specialMoves.js";
+import { getLostPieces } from "./captures.js";
 import { getAutomaticDrawReason, getClaimableDrawReason, getPositionKey } from "./draws.js";
 
-export { getOppositeColor };
+export { getLostPieces, getOppositeColor };
 
 export function createGame() {
   const position = {

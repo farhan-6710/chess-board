@@ -59,7 +59,6 @@ Tick a case only when it has been tested. **T** means an automated test, **B** m
 - [x] B: leaving asks first during a game, but not after it ends
 - [x] B: the browser Back button during an online game doesn't resign; the seat can be reopened
 - [x] B: 320px phone, phone on its side, tablet, desktop: the whole board is visible
-- [x] B: black and white pieces have the same size and shape, and look the same on light and dark squares, in every theme
 - [x] B: all five types of taken pieces fit at 320px, on a phone on its side, on a tablet and on a desktop
 - [x] B: a toast for every move, but not after a refresh, a new game or the last move
 - [x] B: banners with buttons fit on a 320px phone and on a phone on its side

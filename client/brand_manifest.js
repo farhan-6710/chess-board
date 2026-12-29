@@ -42,19 +42,19 @@ export const BRAND = {
       id: "boxwood",
       name: "Boxwood",
       white: { fill: "#fbf3dd", outline: "#3a2c1c" },
-      black: { fill: "#33261d", inline: "#f0e2c4" },
+      black: { fill: "#33261d", outline: "#f0e2c4" },
     },
     {
       id: "club",
       name: "Club",
       white: { fill: "#ffffff", outline: "#1c1c1c" },
-      black: { fill: "#1c1c1c", inline: "#f2f2f2" },
+      black: { fill: "#1c1c1c", outline: "#f2f2f2" },
     },
     {
       id: "porcelain",
       name: "Porcelain",
       white: { fill: "#ffffff", outline: "#1f3a6b" },
-      black: { fill: "#1f3a6b", inline: "#eaf0fb" },
+      black: { fill: "#1f3a6b", outline: "#eaf0fb" },
     },
   ],
 

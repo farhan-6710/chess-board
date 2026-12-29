@@ -27,13 +27,13 @@ A chess club in the evening: bottle green, cream, a little brass. The board is t
 | Walnut | `#ecd9b9` | `#a8754c` |
 | Slate | `#dde2e6` | `#74879a` |
 
-| Piece theme | White fill / outline | Black fill and outline / inner line |
+| Piece theme | White fill / outline | Black fill / outline |
 |---|---|---|
 | Boxwood (default) | `#fbf3dd` / `#3a2c1c` | `#33261d` / `#f0e2c4` |
 | Club | `#ffffff` / `#1c1c1c` | `#1c1c1c` / `#f2f2f2` |
 | Porcelain | `#ffffff` / `#1f3a6b` | `#1f3a6b` / `#eaf0fb` |
 
-Every piece has a dark outline of the same width, so black and white pieces have exactly the same size and shape on every square. Black pieces also have a thin light line, always inside the outline. A light line on the outer edge would disappear into a light square, and a line added around the piece would make black look heavier.
+Every piece has an outline, so it stays readable on both squares in every theme. The owner chose this original style over later versions: don't change it without asking.
 
 ## Type
 Headings: Bricolage Grotesque. Body: Figtree. Both bundled with the app, not loaded from Google. Room IDs are large, spaced apart, and use equal-width digits.

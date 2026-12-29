@@ -1,0 +1,12 @@
+node_modules
+dist
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Personal Claude Code overrides
+.claude/settings.local.json
+
+.DS_Store

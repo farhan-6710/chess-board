@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "import",
+    "oxc"
+  ],
+  "env": {
+    "builtin": true,
+    "es2024": true,
+    "browser": true
+  },
+  "rules": {
+    "no-undef": "error",
+    "no-unused-vars": "error",
+    "import/named": "error",
+    "import/default": "error",
+    "import/namespace": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "vite.config.js"
+      ],
+      "env": {
+        "node": true
+      }
+    },
+    {
+      "files": [
+        "src/router.jsx",
+        "src/components/ui/**"
+      ],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "dist"
+  ]
+}

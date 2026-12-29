@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+@import "./boardThemes.css";
+@import "./gameLayout.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Brand values repeat brand_manifest.js: change both together */
+:root {
+  --background: #eef1ea;
+  --card: #fbfcf8;
+  --foreground: #17211b;
+  --muted-foreground: #536058;
+  --primary: #1f5a41;
+  --primary-foreground: #ffffff;
+  --border: #cfd6cc;
+  --destructive: #b3261e;
+
+  /* The other names shadcn/ui needs, made from the brand values above.
+     They follow light and dark because .dark is on the same element */
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: color-mix(in oklab, var(--foreground) 8%, var(--card));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in oklab, var(--foreground) 5%, var(--card));
+  --accent: color-mix(in oklab, var(--primary) 14%, var(--card));
+  --accent-foreground: var(--foreground);
+  --input: var(--border);
+  --ring: var(--primary);
+  --radius: 0.625rem;
+  --header-height: 3.5rem;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #121a16;
+  --card: #1a2520;
+  --foreground: #edf0e6;
+  --muted-foreground: #a3b0a7;
+  --primary: #d9b566;
+  --primary-foreground: #17211b;
+  --border: #2c3a33;
+  --destructive: #f0716a;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-board-light: var(--board-light);
+  --color-board-dark: var(--board-dark);
+  --color-board-ink: var(--board-ink);
+  --color-board-dot: var(--board-dot);
+  --color-board-selected: var(--board-selected);
+  --color-board-last-move: var(--board-last-move);
+  --color-piece-white-fill: var(--piece-white-fill);
+  --color-piece-white-outline: var(--piece-white-outline);
+  --color-piece-black-fill: var(--piece-black-fill);
+  --color-piece-black-outline: var(--piece-black-outline);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
+
+/* Touch targets are at least 44px. The generated shadcn/ui sizes are smaller.
+   Only Button has both data-variant and data-size. Its data-slot changes inside a trigger.
+   Not in a layer: Tailwind's utilities would win */
+[data-variant][data-size],
+[data-slot="input"],
+[data-slot="dropdown-menu-item"] {
+  min-height: 2.75rem;
+}
+[data-variant][data-size] {
+  min-width: 2.75rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+}
+[data-variant][data-size^="icon"] {
+  padding-inline: 0;
+}
+[data-slot="dropdown-menu-item"] {
+  padding-inline: 0.75rem;
+  gap: 0.625rem;
+  font-size: 1rem;
+}
+
+/* A dialog taller than a phone on its side scrolls inside itself */
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
+}
+
+/* Entrance from Eat Rrite: rise and fade once */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.reveal-rise {
+  animation: reveal-rise 500ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+/* phantom-ui draws each element's box, so text is only as wide as its words while loading */
+phantom-ui[loading] :is(h1, h2, h3, p) {
+  width: fit-content;
+}
+/* Entrances hold still inside a skeleton, so blocks are measured at their resting place */
+phantom-ui[loading] .reveal-rise {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

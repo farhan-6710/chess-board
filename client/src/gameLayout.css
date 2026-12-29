@@ -1,0 +1,144 @@
+/* The game screen (components/game/GameLayout.jsx). The board takes the largest square that
+   leaves room for everything else, so the whole board is always visible */
+.game-layout {
+  --bar-height: 3rem;
+  --banner-height: 0rem;
+  --side-padding: 0.75rem;
+  --board-size: min(
+    100vw,
+    100dvh - var(--header-height) - 2 * var(--bar-height) - 4.5rem - var(--banner-height)
+  );
+
+  display: grid;
+  min-height: 100dvh;
+  grid-template:
+    "header" var(--header-height)
+    "banner" auto
+    "opponent" var(--bar-height)
+    "board" auto
+    "player" var(--bar-height)
+    "controls" auto
+    / var(--board-size);
+  justify-content: center;
+  align-content: start;
+}
+.game-layout[data-banner="true"] {
+  --banner-height: 4rem;
+}
+.game-header {
+  grid-area: header;
+  width: 100vw;
+  justify-self: center;
+}
+.game-banner {
+  grid-area: banner;
+  width: 100vw;
+  justify-self: center;
+}
+.game-board {
+  grid-area: board;
+  width: var(--board-size);
+  height: var(--board-size);
+}
+.game-opponent {
+  grid-area: opponent;
+}
+.game-player {
+  grid-area: player;
+}
+.game-controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 4.5rem;
+  padding-inline: var(--side-padding);
+}
+
+/* A little air above and below on phones taller than the board needs */
+@media (orientation: portrait) and (min-height: 40rem) {
+  .game-layout {
+    --bar-height: 3.75rem;
+  }
+}
+
+/* Tablet: the board no longer touches the screen edges */
+@media (min-width: 40rem) {
+  .game-layout {
+    --board-size: min(
+      100vw - 3rem,
+      100dvh - var(--header-height) - 2 * var(--bar-height) - 4.5rem - var(--banner-height)
+    );
+  }
+  .game-banner {
+    width: 100%;
+  }
+}
+
+/* Desktop, and a phone on its side: board on the left, a panel on the right */
+@media (min-width: 64rem) and (orientation: landscape), (orientation: landscape) and (max-height: 34rem) {
+  .game-layout {
+    --bar-height: 4.5rem;
+    --gap: 1.5rem;
+    --side-padding: 0rem;
+    --panel-width: 20rem;
+    --board-size: min(
+      100vw - var(--panel-width) - 3 * var(--gap),
+      100dvh - var(--header-height) - 2 * var(--gap) - var(--banner-height)
+    );
+
+    grid-template:
+      "header header" var(--header-height)
+      "banner banner" auto
+      "board opponent" var(--bar-height)
+      "board controls" 1fr
+      "board player" var(--bar-height)
+      / var(--board-size) var(--panel-width);
+    column-gap: calc(1.5 * var(--gap));
+    min-height: 0;
+    padding-bottom: var(--gap);
+  }
+  .game-controls {
+    flex-flow: column nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+}
+
+/* A phone on its side: the header moves above the panel, and the board gets the full height */
+@media (orientation: landscape) and (max-height: 34rem) {
+  .game-layout {
+    --header-height: 3rem;
+    --bar-height: 2.75rem;
+    --gap: 0.5rem;
+    --panel-width: clamp(14rem, 34vw, 18rem);
+    --board-size: min(100vw - var(--panel-width) - 3 * var(--gap), 100dvh - 2 * var(--gap));
+
+    padding-block: var(--gap);
+    grid-template:
+      "board header" var(--header-height)
+      "board banner" auto
+      "board opponent" var(--bar-height)
+      "board controls" 1fr
+      "board player" var(--bar-height)
+      / var(--board-size) var(--panel-width);
+  }
+  .game-header {
+    width: 100%;
+    padding-inline: 0;
+  }
+  .game-banner {
+    width: 100%;
+  }
+  .game-controls {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 0;
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- The %NAMES% are filled in by vite.config.js from brand_manifest.js and storageKeys.js -->
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="%BRAND_DESCRIPTION%" />
+    <meta name="theme-color" content="%BRAND_BACKGROUND%" />
+    <meta property="og:title" content="%BRAND_NAME%" />
+    <meta property="og:description" content="%BRAND_DESCRIPTION%" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>%BRAND_NAME%: %BRAND_TAGLINE%</title>
+    <script>
+      // Puts the saved themes on <html> before the first paint, so nothing flashes.
+      // Storage can be blocked: then the defaults stay
+      try {
+        const root = document.documentElement;
+        const boardTheme = localStorage.getItem("%BOARD_THEME_KEY%");
+        const pieceTheme = localStorage.getItem("%PIECE_THEME_KEY%");
+        root.classList.toggle("dark", localStorage.getItem("%THEME_KEY%") !== "light");
+        if (boardTheme) root.dataset.board = boardTheme;
+        if (pieceTheme) root.dataset.pieces = pieceTheme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

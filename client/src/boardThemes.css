@@ -1,0 +1,97 @@
+/* Repeats boardThemes and pieceThemes in brand_manifest.js: change both together */
+
+/* Board themes: data-board on <html> */
+:root,
+[data-board="baize"] {
+  --board-light: #e9ead6;
+  --board-dark: #5f8a6b;
+}
+[data-board="walnut"] {
+  --board-light: #ecd9b9;
+  --board-dark: #a8754c;
+}
+[data-board="slate"] {
+  --board-light: #dde2e6;
+  --board-dark: #74879a;
+}
+
+/* Piece themes: data-pieces on <html> */
+:root,
+[data-pieces="boxwood"] {
+  --piece-white-fill: #fbf3dd;
+  --piece-white-outline: #3a2c1c;
+  --piece-black-fill: #33261d;
+  --piece-black-outline: #f0e2c4;
+}
+[data-pieces="club"] {
+  --piece-white-fill: #ffffff;
+  --piece-white-outline: #1c1c1c;
+  --piece-black-fill: #1c1c1c;
+  --piece-black-outline: #f2f2f2;
+}
+[data-pieces="porcelain"] {
+  --piece-white-fill: #ffffff;
+  --piece-white-outline: #1f3a6b;
+  --piece-black-fill: #1f3a6b;
+  --piece-black-outline: #eaf0fb;
+}
+
+/* Light falls on every piece from the left, so the right side is shaded */
+:root {
+  --piece-shade: rgb(0 0 0 / 0.12);
+}
+
+/* Marks on the squares: the same in every board theme */
+:root {
+  --board-ink: #0e1511;
+  --board-dot: rgb(14 21 17 / 0.42);
+  --board-selected: rgb(226 178 62 / 0.78);
+  --board-last-move: rgb(226 178 62 / 0.42);
+  --board-check: #d3221a;
+}
+
+/* The glow under a king in check: pulses once, then stays */
+.check-glow {
+  background: radial-gradient(circle, var(--board-check) 20%, transparent 74%);
+  animation: check-pulse 600ms ease-out;
+}
+@keyframes check-pulse {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.piece {
+  fill: var(--piece-fill);
+  stroke: var(--piece-outline);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.piece[data-color="white"] {
+  --piece-fill: var(--piece-white-fill);
+  --piece-outline: var(--piece-white-outline);
+}
+.piece[data-color="black"] {
+  --piece-fill: var(--piece-black-fill);
+  --piece-outline: var(--piece-black-outline);
+  --piece-shade: rgb(0 0 0 / 0.35);
+}
+.piece-shade {
+  fill: var(--piece-shade);
+  stroke: none;
+  /* Keeps the shade off the outline, which it would darken */
+  transform: translateX(-0.4px);
+}
+.piece-line {
+  fill: none;
+}
+.piece-dot {
+  fill: var(--piece-outline);
+  stroke: none;
+}
